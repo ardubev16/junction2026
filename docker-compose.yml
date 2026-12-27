@@ -3,7 +3,7 @@ name: wikicross
 
 services:
   mariadb:
-    image: mariadb:lts
+    image: mariadb:lts@sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021
     environment:
       MARIADB_ROOT_PASSWORD: wikicross
       MARIADB_DATABASE: wikicross
@@ -44,7 +44,7 @@ services:
     restart: unless-stopped
 
   caddy:
-    image: caddy:2
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     profiles: [deploy]
     environment:
       DOMAIN: ${DOMAIN:-localhost}
@@ -65,7 +65,7 @@ services:
   # Its Grafana lets anyone in as admin: reachable on the VM only, `ssh -L 3000:127.0.0.1:3000 vm`, then
   # http://localhost:3000. OTLP on 127.0.0.1:4318 too, for a server run outside Docker (see README).
   otel:
-    image: grafana/otel-lgtm:0.41.0
+    image: grafana/otel-lgtm:0.41.0@sha256:2e3290657f2f2a256c7a9175f097424a3ac5b54840741ace433e108e109348b6
     profiles: [otel]
     ports:
       - "127.0.0.1:3000:3000"
