@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mariadb: # the LLM answers' cache table; empty, so every answer is fresh
-        image: mariadb:lts
+        image: mariadb:lts@sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021
         env:
           MARIADB_ROOT_PASSWORD: wikicross
           MARIADB_DATABASE: wikicross
@@ -50,8 +50,8 @@ jobs:
     env:
       DB_PORT: 3306
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Decision model on the labelled findings
         run: |
           if [ "$DECISION_API_KEY" = none ]; then echo "::notice::DECISION_API_KEY not set: skipped"; exit 0; fi
@@ -68,8 +68,8 @@ jobs:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: bge-m3 distances of the labelled findings
         run: |
           if [ -z "$MODAL_TOKEN_ID" ]; then
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mariadb:
-        image: mariadb:lts
+        image: mariadb:lts@sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021
         env:
           MARIADB_ROOT_PASSWORD: wikicross
           MARIADB_DATABASE: wikicross
@@ -103,10 +103,10 @@ jobs:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Baseline on main
         run: |
           if [ -z "$MODAL_TOKEN_ID" ] || [ "$DECISION_API_KEY" = none ]; then

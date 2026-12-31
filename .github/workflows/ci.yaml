@@ -14,14 +14,14 @@ jobs:
   prek:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 22 # as the Dockerfile
+          node-version: 26 # as the Dockerfile
           cache: npm
       - run: npm ci
-      - uses: j178/prek-action@v3.1.1 # no v3 major tag
+      - uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # v3.1.3 # no v3 major tag
 
   test:
     uses: ardubev16/common/.github/workflows/python-test.yaml@main
