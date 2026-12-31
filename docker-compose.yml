@@ -65,7 +65,7 @@ services:
   # Its Grafana lets anyone in as admin: reachable on the VM only, `ssh -L 3000:127.0.0.1:3000 vm`, then
   # http://localhost:3000. OTLP on 127.0.0.1:4318 too, for a server run outside Docker (see README).
   otel:
-    image: grafana/otel-lgtm:0.41.0
+    image: grafana/otel-lgtm:0.44.0@sha256:9fe7517699e00adb1573b52f5c6217813b1360090629e1f115e2d9f5721a53a2
     profiles: [otel]
     ports:
       - "127.0.0.1:3000:3000"
