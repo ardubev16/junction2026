@@ -10,7 +10,7 @@ COPY ui ui
 RUN npm run build:web
 
 # Build app dependencies
-FROM python:3.13-slim-bookworm AS builder
+FROM python:3.15-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017 AS builder
 WORKDIR /app
 
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 
 # Copy app to runtime stage
-FROM python:3.13-slim-bookworm
+FROM python:3.15-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017
 WORKDIR /app
 
 RUN apt-get update \
